@@ -126,7 +126,7 @@ def health():
     return "Telegram Imgur bot is running."
 
 
-@app.post("/telegram/<secret>")
+@app.post("/telegram/<path:secret>")
 def webhook(secret):
     if not secrets.compare_digest(secret, WEBHOOK_SECRET):
         abort(403)
